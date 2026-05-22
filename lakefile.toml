@@ -5,23 +5,33 @@ defaultTargets = ["Hammer"]
 
 [[require]]
 name = "«premise-selection»"
-git = "https://github.com/hanwenzhu/premise-selection"
-rev = "v4.29.0"
+# git = "https://github.com/hanwenzhu/premise-selection"
+# rev = "v4.29.0"
+path = "/home/srghma/projects/premise-selection"
 
 [[require]]
 name = "Qq"
-git = "https://github.com/leanprover-community/quote4.git"
-rev = "v4.29.0"
+# git = "https://github.com/leanprover-community/quote4.git"
+# rev = "v4.29.0"
+path = "/home/srghma/projects/quote4"
 
 [[require]]
 name = "«aesop»"
-git = "https://github.com/leanprover-community/aesop"
-rev = "v4.29.0"
+# git = "https://github.com/leanprover-community/aesop"
+# rev = "v4.29.0"
+path = "/home/srghma/projects/aesop"
 
 [[require]]
 name = "«Duper»"
-git = "https://github.com/leanprover-community/duper.git"
-rev = "v4.29.0"
+# git = "https://github.com/leanprover-community/duper.git"
+# rev = "v4.29.0"
+path = "/home/srghma/projects/duper"
+
+[[require]]
+name = "auto"
+# git = "https://github.com/leanprover-community/lean-auto.git"
+# rev = "v4.29.0-hammer"
+path = "/home/srghma/projects/lean-auto"
 
 [[lean_lib]]
 name = "Hammer"

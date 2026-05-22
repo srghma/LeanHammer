@@ -202,6 +202,21 @@ syntax (name := hammerCore) "hammerCore"
 
 macro_rules | `(tactic| hammerCore [$simpLemmas,*] [$facts,*]) => `(tactic| hammerCore [$simpLemmas,*] [$facts,*] {})
 
+def getZipperpositionExePath : MetaM System.FilePath := do
+  let zipperpositionExeName :=
+    if System.Platform.isWindows then "zipperposition.exe"
+    else if System.Platform.isOSX then "zipperposition-bin-macos-big-sur.exe"
+    else "zipperposition.exe"
+  let currentDir ← IO.currentDir
+  let path1 := currentDir / ".lake/build" / zipperpositionExeName
+  let path2 := currentDir / ".lake/packages/auto/.lake/build" / zipperpositionExeName
+  if ← path1.pathExists then -- For running `auto` when lean-auto is the primary package
+    return path1
+  else if ← path2.pathExists then -- For running `auto` when lean-auto is a dependency of another package
+    return path2
+  else
+    throwError "Zipperposition executable {zipperpositionExeName} not found at {path1} or {path2}"
+
 /-- Checks to ensure that the set of given `configOptions` is usable. -/
 def validateConfigOptions (configOptions : ConfigurationOptions) : TacticM ConfigurationOptions := do
   if configOptions.disableAesop && configOptions.disableAuto then
@@ -212,7 +227,7 @@ def validateConfigOptions (configOptions : ConfigurationOptions) : TacticM Confi
     throwError "Erroneous invocation of hammer: Preprocessing must be set to aesop when aesop is enabled"
   if !configOptions.disableAuto && configOptions.solver == Solver.zipperposition_exe then
     try
-      let _ ← Auto.Solver.TPTP.getZipperpositionExePath -- This throws an error if the executable can't be found
+      let _ ← getZipperpositionExePath -- This throws an error if the executable can't be found
     catch _ =>
       if configOptions.disableAesop then
         throwError "The bundled zipperposition executable could not be found. To retrieve it, run `lake update Hammer`."
